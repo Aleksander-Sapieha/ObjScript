@@ -1,5 +1,7 @@
 #define _POSIX_C_SOURCE 200809L
 
+#define TERMINAL_H_IMPLEMENTATION
+
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -7,6 +9,8 @@
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <unistd.h>
+#include <sourceguy/terminal.h>
+#include <sourceguy/print.h>
 
 static int run_command(char *const args[]) {
     pid_t pid = fork();
@@ -116,7 +120,11 @@ static int prepare_source(const char *source, const char *temporary, int *has_sh
 
 int main(int argc, char **argv) {
     if (argc < 2) {
-        fprintf(stderr, "Usage: %s <source_file> [arguments...]\n", argv[0]);
+        set_color(TERMINAL_COLOR_RED);
+        set_text_style(TERMINAL_TEXT_BOLD);
+        errorln("Usage:", argv[0], "<source_file> [arguments...]");
+        set_color(TERMINAL_COLOR_DEFAULT);
+        set_text_style(TERMINAL_TEXT_DEFAULT);
         return 1;
     }
 
@@ -181,7 +189,11 @@ int main(int argc, char **argv) {
         argv[1] = output;
         result = run_command(&argv[1]);
     } else {
-        fprintf(stderr, "Compilation failed.\n");
+        set_color(TERMINAL_COLOR_RED);
+        set_text_style(TERMINAL_TEXT_BOLD);
+        errorln("Compilation failed.");
+        set_text_style(TERMINAL_TEXT_DEFAULT);
+        set_color(TERMINAL_COLOR_DEFAULT);
     }
 
     if (unlink(output) != 0 && errno != ENOENT) {
