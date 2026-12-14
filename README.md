@@ -9,6 +9,10 @@ Run an Objective-C source file with:
 objscript program.m [arguments...]
 ```
 
+Alternatively, install ObjScript, add `#!/usr/local/bin/objscript` as the first
+line of the source file, and make it executable with `chmod +x program.m`.
+Then run `./program.m [arguments...]`.
+
 Arguments are passed to the program. ObjScript removes the temporary executable
 after compilation or execution fails as well as after successful execution, and
 returns the compiler's or program's exit status. Temporary files are created
